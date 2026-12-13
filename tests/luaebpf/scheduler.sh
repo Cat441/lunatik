@@ -58,7 +58,7 @@ after=$(cat "$SCHED/state" 2>/dev/null)
 left=$(ls -d "$LUAEBPF_ROOT/scheduler" 2>/dev/null)
 
 [ "$status" -eq 0 ] && [ -z "$output" ] || { comment "$output"; fail "luaebpf: the run of scheduler exited $status"; }
-[ "$pinned" = "$LINK " ] || fail "luaebpf: the scheduler's root holds '$pinned'"
+[ "$pinned" = "luaebpfmin $LINK " ] || fail "luaebpf: the scheduler root holds '$pinned'"
 [ "$state" = enabled ] || { comment "$(dmesg_since | grep -F sched_ext | tail -5)"; fail "luaebpf: sched_ext reports '$state', not enabled"; }
 grep -qxF tests/luaebpf/scheduler <<< "$listed" && fail "luaebpf: a scheduler with no kernel script registered a runtime"
 [ "$halted" -eq 0 ] && [ -z "$left" ] || { comment "$stopped"; fail "luaebpf: the stop exited $halted, leaving '$left'"; }
